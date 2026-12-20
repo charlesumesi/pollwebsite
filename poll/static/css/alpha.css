@@ -1,1 +1,341 @@
+/* Covers base, index, and search html files */
 
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font: 10px Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+}
+
+body {
+  min-width: 360px;
+  max-width: 1286px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.upper-head, .lower-head {
+  font-size: 1.8em;
+  list-style: none;
+  display: flex;
+  flex-flow: row wrap;
+  height: 6em;
+  width: 100%;
+}
+
+.upper-head {
+  min-width: 360px;
+  max-width: 1286px;
+  align-items: center;
+  justify-content: space-around;
+  padding-right: 4em;
+  padding-bottom: 0.05em;
+  padding-left: 2.5em;
+}
+
+.logo {
+  color: red;
+}
+
+.upper-head a, .signedin-head a, .lower-head a, .feature-focus a, .feature-starter a, .index-question a, .search-question a, aside ul a {
+  color: black;
+  text-decoration: none;
+}
+
+.upper-head a:visited, .signedin-head a:visited, .lower-head a:visited, .feature-focus a:visited, .feature-starter a:visited, .index-question a:visited, .search-question a:visited, aside ul a:visited {
+  color: black;
+  text-decoration: none;
+}
+
+.upper-head a:hover, .signedin-head a:hover, .lower-head a:hover, .search-question a:hover, aside ul a:hover {
+  color: black;
+  text-decoration: underline;
+}
+
+.upper-head {
+  position: fixed;
+  margin-top: -6em;
+  margin-left: 0;
+  background-color: white;
+  z-index: 22000;
+}
+
+.lower-head {
+  height: 4em;
+  margin-top: 6em;
+  margin-left: 0em;
+  padding-right: 3em;
+  padding-left: 3em;
+  align-items: center;
+  justify-content: space-around;
+  z-index: -5;
+}
+
+.signed-in {
+  font-size: 1em;
+  cursor: pointer;
+  background-color: rgba(255,255,255,0);
+  border: none;
+}
+
+article {
+  display: none;
+  margin-left: 7.5em;
+}
+
+.feature-focus, .index-topic {
+  font-size: 1.4em;
+}
+
+.feature-starter {
+  font-size: 2.5em;
+}
+
+.topline-question, .index-question {
+  font-size: 1.6em;
+}
+
+.expander {
+  font-size: 1.2em;
+  height: 2.1em;
+  cursor: pointer;
+  background-color: rgba(255,255,255,0);
+  border: none;
+}
+
+#search-form {
+  display: none;
+  margin-left: 7.5em;
+}
+
+#enter {
+  width: 85%;
+  height: 3em;
+  color: black;
+  font-size: 2em;
+  border: 1px solid purple;
+  border-radius: 1.8em;
+  padding-left: 2.5em;
+}
+
+#go, #reset {
+  cursor: pointer;
+  background: transparent;
+  font-size: 2.8em;
+  border: none;
+}
+
+#go {
+  padding-left: 0.2em;
+  padding-top: 0.2em;
+  padding-right: 0.2em;
+  padding-bottom: 0.45em;
+}
+
+#reset {
+  padding: 0.2em;
+}
+
+#feature {
+  margin-left: 4em;
+}
+
+#first-container {
+  padding-right: 9em;
+  padding-left: 6em;
+  display: grid;
+  grid-template-areas: "column-init" "column-0";
+  grid-template-columns: 2fr 1fr;
+}
+
+.feature-image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: scale-down;
+}
+
+.column-init {
+  grid-area: column-init;
+}
+
+.starting-image {
+  height: 90%;
+  width: 90%;
+}
+
+#second-container {
+  padding-right: 6em;
+  padding-left: 9.5em;
+  margin-top: 3em;
+}
+
+#search-wrapper {
+  line-height: 1em;
+}
+
+.search-topic {
+  padding-right: 6em;
+  padding-left: 7em;
+}
+
+.search-question, .search-line, .search-results {
+  font-size: 1.6em;
+  padding-left: 6em;
+}
+
+.search-topic {
+  font-size: 1.4em;
+}
+
+#third-container {
+  padding-right: 6em;
+  padding-left: 9.5em;
+  display: grid;
+  grid-template-areas: "column-1 column-2 column-3";
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.column-1 {
+  grid-area: column-1;
+}
+
+.column-2 {
+  grid-area: column-2;
+}
+
+.column-3 {
+  grid-area: column-3;
+}
+
+.index-question {
+  display: flex;
+  flex-flow: row wrap;
+  max-width: 80%;
+}
+
+.column-1 > img, .column-2 > img {
+  width: 100%;
+  height: 100%;
+  object-fit: scale-down;
+}
+
+.indexlink-results {
+  height: 35%;
+  width: 80%;
+}
+
+#myDiv1, #myDiv2, #myDiv3, #myDiv4 {
+  height: 30%;
+  width: 60%;
+  z-index: -10;
+}
+
+.vote {
+  font-size: 1.2em;
+  width: 3.3em;
+  border: 0.05em solid black;
+  padding: 0.5em;
+  border-radius: 1em;
+}
+
+.vote a, .vote a:visited, .vote a:hover {
+  color: purple;
+  text-decoration: none;
+}
+
+.error-title {
+  font-size: 1.8em;
+  padding-right: 6em;
+  padding-left: 5.61em;
+}
+
+.error {
+  font-size: 1.7em;
+  padding-right: 6em;
+  padding-left: 5.9em;
+}
+
+#bottom-container {
+  position: relative;
+  top: 50em;
+  left: 0em;
+  width: 100%;
+  height: auto;
+  padding-right: 6em;
+  padding-left: 10em;
+  background: rgb(211,211,211,0.3);
+  z-index: -12;
+}
+
+.bottom-header {
+  list-style: none;
+  display: flex;
+  flex-flow: row wrap;
+}
+
+.footer-logo {
+  font-size: 2em;
+  margin-left: -2em;
+}
+
+.moto {
+  font-size: 1.6em;
+  height: 2em;
+  padding-top: 0.5em;
+  margin-left: 3em;
+}
+
+footer {
+  display: grid;
+  grid-template-areas: "principle vision aside";
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.principle, .vision {
+  font-size: 1.3em;
+}
+
+.principle {
+  grid-area: principle;
+}
+
+.vision {
+  font-size: 1.3em;
+  grid-area: vision;
+}
+
+aside {
+  font-size: 1.3em;
+  grid-area: aside;
+}
+
+aside ul {
+  list-style: none;
+  padding-left: 0em;
+}
+
+.copyright {
+  font-size: 1.3em;
+  padding-top: 4em;
+  padding-bottom: 1em;
+}
+
+.hamburger, .user, .b1, .b2, .b3, .msign-in {
+  display: none;
+}
+
+.signedin-head {
+  /*position: relative;*/
+  font-size: 1.8em;
+  list-style: none;
+  display: block;
+  padding-bottom: 2em;
+  margin-left: 20em;
+  margin-top: 5em;
+  border: 1px solid purple;
+  border-radius: 0.5em;
+  background-color: rgba(128,0,128,0.2);
+}

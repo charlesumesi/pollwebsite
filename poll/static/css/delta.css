@@ -1,0 +1,170 @@
+@import "alpha.css";
+@import "beta.css";
+
+@media screen and (max-width: 1000px) {
+
+  nav, .a1, .a2, .a3, .sign-in {
+    display: none;
+  }
+
+  .lower-head {
+    list-style: none;
+    display: block;
+    width: 10em;
+    border-radius: 0.5em;
+    padding-bottom: 17em;
+    padding-right: 3em;
+    margin-top: 2em;
+    border: 1px solid purple;
+    background: white;
+  }
+
+  .expand {
+    width: 6em;
+    border: 1px solid purple;
+  }
+
+  .signedin-head {
+    padding-bottom: 2em;
+    margin-left: 10em;
+    margin-top: 2em;
+  }
+
+  .upper-head {
+    position: relative;
+    margin-top: 0em;
+    margin-left: 0;
+  }
+
+  .hamburger, .user, .b1, .b2, .b3, .msign-in {
+    display: unset;
+  }
+
+  .for-nav, .for-signin {
+    display: unset;
+    height: 2.1em;
+    cursor: pointer;
+    background-color: rgba(255,255,255,0);
+    border: none;
+  }
+
+   .for-nav {
+     font-size: 1.3em;
+   }
+
+   .for-signin {
+     font-size: 1.6em;
+   }
+
+   footer {
+     display: block;
+     font-size: 1.3em;
+   }
+
+   #first-container {
+     display: block;
+     padding-left: 9.5em;
+   }
+
+   .starting-image {
+     height: 100%;
+     width: 100%;
+   }
+
+   .column-init { /* controls positioning and limits size of the top image on the homepage */
+     display: block;
+     width: 120%;
+     margin-left: -4em;
+   }
+
+   #third-container {
+     display: block;
+   }
+
+   .column-1 {
+     grid-area: column-1;
+   }
+
+   .column-2 {
+     grid-area: column-2;
+   }
+
+   .column-3 {
+     display: block;
+   }
+
+   .indexlink-results {
+     height: 100%;
+     width: 100%;
+   }
+
+   .grandlogin-container, .grandregister-container, .grandforgot-container {
+     display: block;
+   }
+
+   #login-container, #register-container, #forgot-container {
+     margin-left: 0em;
+     margin-right: 0em;
+   }
+
+}
+
+@media screen and (min-width: 1350px) {
+
+  body {
+    max-width: 1344px;
+  }
+
+  .upper-head {
+    max-width: 1344px;
+  }
+
+}
+
+@media screen and (min-width: 1450px) {
+
+  body {
+    max-width: 1440px;
+  }
+
+  .upper-head {
+    max-width: 1440px;
+  }
+
+}
+
+@media screen and (min-width: 1540px) {
+
+  body {
+    max-width: 1536px;
+  }
+
+  .upper-head {
+    max-width: 1536px;
+  }
+
+}
+
+@media screen and (min-width: 1640px) {
+
+  body {
+    max-width: 1632px;
+  }
+
+  .upper-head {
+    max-width: 1632px;
+  }
+
+}
+
+@media screen and (min-width: 1730px) {
+
+  body {
+    max-width: 1728px;
+  }
+
+  .upper-head {
+    max-width: 1728px;
+  }
+
+}
