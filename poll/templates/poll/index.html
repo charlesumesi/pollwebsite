@@ -1,0 +1,329 @@
+{% extends "poll/base.html" %}
+
+{% block title %}PollSite – Homepage{% endblock %}
+
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" type="text/css" href="..{% static 'css/beta.css' %}">
+<link rel="stylesheet" type="text/css" href="..{% static 'css/delta.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<!--TO DEVELOPERS: BEFORE EDITING THIS PAGE, READ THE FOLLOWING:
+
+... NOTE: As of the time of developing this website (April 2022), Python's 'for loop' and CSS's 'flexbox & grid' are essentially INCOMPARTIBLE
+... Basically, the browser can't handle the two of them simultaneously
+... So, the end result is that the browser loads each item of a Python 'for loop' on top of one another on the SAME SPOT on the page (rather than below one another down the page) when CSS's flexbox & grid are applied
+... Unfortunately, not using CSS's flexbox & grid on the homepage makes for a poor user experience
+
+... Therefore, in order to use both CSS's flexbox & grid' and Python's 'for loop', the DRY guideline HAS TO BE BROKEN!!!
+... Personally, I would avoid the irresistable temptation of putting the entire code on this page into a single Python 'for loop' (which is easy to do) and then adding CSS's flexbox and grid – the results are catastrophic!
+
+... Even if you could do this, bear in mind that a for loop goes through the items in the order they appear in the data structure
+... In Django, this means the order in which the class instance was created; in otherwords, object 1 will always appear before object 2, and so on
+... This may be fine at the start, but with time, you may want object 1 to go further down the page as it becomes 'old' news, and a more recent and topical object '30' at the top of the page – a single for loop won't be able to accomplish this
+... I guess... in a single for loop, you could say, for i in poll.question: if i == object1: [display] object30. But this could become quite tricky to maintain if the data set is (very) large... ultimately, it's down to you!
+
+... Charles Umesi (Original developer of the site)-->
+
+
+<div id="first-container"> <!--This is the first of three div 'containers'-->
+  <section class="column-init">
+    <figure class="feature-image">
+      <a href="{% url 'feature' %}"><img class="starting-image" alt="A man with an empty callout (vector drawing)" src="{% static 'images/thought-bubble-c-png.png' %}"/></a>
+      <figcaption>Courtesy of <a href="https://www.freepik.com/vectors/man-drawing">'brgfx' at www.freepik.com</a></figcaption>
+    </figure>
+  </section>
+  <section class="column-0">
+    <div class="card-1">
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 1 question?' %}
+      <p class="index-topic">{{ poll.topic }}</p>
+      <p class="index-question"><a href="{% url 'results' poll.id %}"><strong>{{ poll.question }}</strong></a></p>
+      {% endif %}
+      {% endfor %}
+
+      <div id='myDiv1'> <!--IMPORTANT: This element should NOT be put in a Python for loop!-->
+        <!--Plotly graph goes here; this and all the other graphs will be done by JavaScript-->
+      </div>
+
+      <!--This could be bundled in with the previous for loop (i.e, above the graph) in line with DRY, but aesthetically, the result is less satisfying-->
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 1 question?' %}
+      <p class="vote"><a href="{% url 'vote' poll.id %}"><strong>Vote</strong></a></p>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</div> <!--End of div 'first-container'-->
+
+<div id="second-container"> <!--This is the smallest of the div 'containers'-->
+  <p class="feature-focus">FEATURE TOPIC</p>
+  <h2 class="feature-starter"><a href="{% url 'feature' %}">Most people think ...</a></h2>
+</div> <!--End of div 'second-container'-->
+
+<div id="third-container"> <!--This is the largest of the div 'containers'-->
+  <section class="column-1">
+    <div class="card-2"> <!--Before editing the contents of this class, read the notice written for developers (scroll up)-->
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 2 question?' %}
+      <p class="index-topic">{{ poll.topic }}</p>
+      <p class="index-question"><a href="{% url 'results' poll.id %}"><strong>{{ poll.question }}</strong></a></p>
+
+      {% with poll.image_for_poll as image %}
+      <a href="{% url 'results' poll.id %}"><img class="indexlink-results" alt="{{ poll.question }}" src="{% static image %}"/></a>
+      {% endwith %}
+
+      <p class="vote"><a href="{% url 'vote' poll.id %}"><strong>Vote</strong></a></p>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="card-3"> <!--Before editing the contents of this class, read the notice written for developers (scroll up)-->
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 3 question?' %}
+      <p class="index-topic">{{ poll.topic }}</p>
+      <p class="index-question"><a href="{% url 'results' poll.id %}"><strong>{{ poll.question }}</strong></a></p>
+
+      {% with poll.image_for_poll as image %}
+      <a href="{% url 'results' poll.id %}"><img class="indexlink-results" alt="{{ poll.question }}" src="{% static image %}"/></a>
+      {% endwith %}
+
+      <p class="vote"><a href="{% url 'vote' poll.id %}"><strong>Vote</strong></a></p>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="card-4"> <!--Before editing the contents of this class, read the notice written for developers (scroll up)-->
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 4 question?' %}
+      <p class="index-topic">{{ poll.topic }}</p>
+      <p class="index-question"><a href="{% url 'results' poll.id %}"><strong>{{ poll.question }}</strong></a></p>
+
+      {% with poll.image_for_poll as image %}
+      <a href="{% url 'results' poll.id %}"><img class="indexlink-results" alt="{{ poll.question }}" src="{% static image %}"/></a>
+      {% endwith %}
+
+      <p class="vote"><a href="{% url 'vote' poll.id %}"><strong>Vote</strong></a></p>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="column-2"> <!--Note that the column number this time is different!-->
+    <div class="card-5"> <!--Before editing the contents of this class, read the notice written for developers (scroll up)-->
+      {% for poll in polls %}
+      {% if poll.question == "Poll 5 question?" %}
+      <p class="index-topic">{{ poll.topic }}</p>
+      <p class="index-question"><a href="{% url 'results' poll.id %}"><strong>{{ poll.question }}</strong></a></p>
+
+      {% with poll.image_for_poll as image %}
+      <a href="{% url 'results' poll.id %}"><img class="indexlink-results" alt="{{ poll.question }}" src="{% static image %}"/></a>
+      {% endwith %}
+
+      <p class="vote"><a href="{% url 'vote' poll.id %}"><strong>Vote</strong></a></p>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="card-6"> <!--Before editing the contents of this class, read the notice written for developers (scroll up)-->
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 6 question?' %}
+      <p class="index-topic">{{ poll.topic }}</p>
+      <p class="index-question"><a href="{% url 'results' poll.id %}"><strong>{{ poll.question }}</strong></a></p>
+
+      {% with poll.image_for_poll as image %}
+      <a href="{% url 'results' poll.id %}"><img class="indexlink-results" alt="{{ poll.question }}" src="{% static image %}"/></a>
+      {% endwith %}
+
+      <p class="vote"><a href="{% url 'vote' poll.id %}"><strong>Vote</strong></a></p>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="card-7"> <!--Before editing the contents of this class, read the notice written for developers (scroll up)-->
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 7 question?' %}
+      <p class="index-topic">{{ poll.topic }}</p>
+      <p class="index-question"><a href="{% url 'results' poll.id %}"><strong>{{ poll.question }}</strong></a></p>
+
+      {% with poll.image_for_poll as image %}
+      <a href="{% url 'results' poll.id %}"><img class="indexlink-results" alt="{{ poll.question }}" src="{% static image %}"/></a>
+      {% endwith %}
+
+      <p class="vote"><a href="{% url 'vote' poll.id %}"><strong>Vote</strong></a></p>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="column-3">
+    <div class="card-8"> <!--Before editing the contents of this class, read the notice written for developers (scroll up)-->
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 8 question?' %}
+      <p class="index-topic">{{ poll.topic }}</p>
+      <p class="index-question"><a href="{% url 'results' poll.id %}"><strong>{{ poll.question }}</strong></a></p>
+      {% endif %}
+      {% endfor %}
+
+      <div id='myDiv2'>
+        <!--Plotly graph goes here (IMPORTANT: Before attempting to edit this element, see myDiv1)-->
+      </div>
+
+      <!--Before editing this element, see comment about it in first-container-->
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 8 question?' %}
+      <p class="vote"><a href="{% url 'vote' poll.id %}"><strong>Vote</strong></a></p>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="card-9"> <!--Before editing the contents of this class, read the notice written for developers (scroll up)-->
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 9 question?' %}
+      <p class="index-topic">{{ poll.topic }}</p>
+      <p class="index-question"><a href="{% url 'results' poll.id %}"><strong>{{ poll.question }}</strong></a></p>
+      {% endif %}
+      {% endfor %}
+
+      <div id='myDiv3'>
+        <!--Plotly graph here (IMPORTANT: Before attempting to edit this element, see myDiv1)-->
+      </div>
+
+      <!--Before editing this, see comment about it in card-1-->
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 9 question?' %}
+      <p class="vote"><a href="{% url 'vote' poll.id %}"><strong>Vote</strong></a></p>
+      {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="card-10"> <!--Before editing the contents of this class, read the notice written for developers (scroll up)-->
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 10 question?' %}
+      <p class="index-topic">{{ poll.topic }}</p>
+      <p class="index-question"><a href="{% url 'results' poll.id %}"><strong>{{ poll.question }}</strong></a></p>
+      {% endif %}
+      {% endfor %}
+
+      <div id='myDiv4'>
+        <!--Plotly graph (IMPORTANT: Before attempting to edit this element, see myDiv1)-->
+      </div>
+
+      <!--Before editing this element, see comment about it in card-1-->
+      {% for poll in polls %}
+      {% if poll.question == 'Poll 10 question?' %}
+      <p class="vote"><a href="{% url 'vote' poll.id %}"><strong>Vote</strong></a></p>
+      {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</div> <!--End of div 'third-container'-->
+
+<script>
+
+  // Fetching JSON output from Python file (views.py) and beginning operations
+
+  /* NOTE: Before fetching, make sure you have REPLACED the placeholder JSON file in admin with the PROPER JSON file when it is available!!!
+  .. Also, REMOVE the copy of placeholder JSON file in the folder admin creates folloeing the file's upload.
+  .. If both of the above actions are not done before fetching, no graph for the Poll object will appear! */
+
+  let json_file1 = '../static/json/poll-1.json';
+  let json_file2 = '../static/json/poll-2.json';
+  let json_file3 = '../static/json/poll-3.json';
+  let json_file4 = '../static/json/poll-4.json';
+
+  function fetchToPlot(json_file) {
+    return fetch(json_file).then(function(response) { // See advice above
+      return response.json();
+    }).then(function(json) {
+
+      let date = [];
+      // Convert previous Python date objects into JavaScript date objects
+      for (let i of Object.values(json.Date_zip)) {
+        d = new Date(String(i[0])+'/'+String(i[1])+'/'+String(i[2])); //NOTE: THIS IS IN USA DATE FORMAT
+        // Place objects into date array
+        date.push(d)
+      };
+
+      // Unpack other relevant data from JSON and define graph for the data
+
+      var optionOne = {
+        x: date,
+        y: json.Yes,
+        mode: 'lines',
+        name: 'Yes'
+      };
+
+      var optionTwo = {
+        x: date,
+        y: json.No,
+        mode: 'lines',
+        name: 'No'
+      };
+
+      var optionThree = {
+        x: date,
+        y: json.Unsure,
+        mode: 'lines',
+        name: 'Not sure'
+      };
+
+      var jsData = [optionOne, optionTwo, optionThree];
+      var layout = {
+        autosize: false,
+        width: 400,
+        height: 300,
+        /*margin: {
+          l:
+          r:
+          t:
+          b:
+          pad: 0
+        }*/
+        xaxis: {
+          title: 'Date'
+        },
+        yaxis: {
+          title: 'Percentage',
+          tickformat: 'p',
+          range: [0,1]
+        }
+      };
+
+      if (json_file == json_file1) {
+        Plotly.newPlot('myDiv1', jsData, layout);
+      } else if (json_file == json_file2) {
+        Plotly.newPlot('myDiv2', jsData, layout);
+      } else if (json_file == json_file3) {
+        Plotly.newPlot('myDiv3', jsData, layout);
+      } else if (json_file == json_file4) {
+        Plotly.newPlot('myDiv4', jsData, layout);
+      }
+
+      })
+
+  }
+
+  // Execution of the functions
+
+  fetchToPlot(json_file1).catch(function(err) {
+  console.log("Problem(s) processing the poll 1 question: " + err);
+  });
+
+  fetchToPlot(json_file2).catch(function(err) {
+  console.log("Problem(s) processing the poll 2 question: " + err);
+  });
+
+  fetchToPlot(json_file3).catch(function(err) {
+  console.log('Problem(s) processing the poll 3 question: ' + err);
+  });
+
+  fetchToPlot(json_file4).catch(function(err) {
+  console.log('Problem(s) processing the poll 4 question: ' + err);
+  });
+
+</script>
+{% endblock %}

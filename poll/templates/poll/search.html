@@ -1,0 +1,69 @@
+{% extends "poll/base.html" %}
+
+{% block title %}PollSite – Search{% endblock %}
+
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" type="text/css" href="..{% static 'css/beta.css' %}">
+<link rel="stylesheet" type="text/css" href="..{% static 'css/delta.css' %}">
+{% endblock %}
+
+{% block main %}
+
+{% for poll in poll_query %}
+{% if query in poll.question and query != '' %}
+<p class="search-topic">{{ poll.topic }}</p>
+<section id="search-wrapper">
+  <p class="search-question"><a href="{% url 'results' poll.id %}"><strong>{{ poll.question }}</strong></a></p>
+  <p class="search-line">First line of summary of poll goes here</p>
+</section>
+{% elif query == '' %}
+<p class="search-results"></p>
+{% endif %}
+{% endfor %}
+
+{% if poll_query|length == 0 %}
+<p class="search-results">Your search produced no result(s)</p>
+{% endif %}
+
+
+
+
+<!--script>
+
+  let nav = document.querySelector('nav');
+  let input = document.querySelector('input');
+  let div = document.createElement('div');
+  let para = document.createElement('p');
+
+  div.class = ".query";
+  input.type = "search";
+  input.type.value = "";
+  input.value.addEventListener('click', onclick)
+
+  let array = [];
+  function onclick () {
+    if (input.type.value != "") {
+      fetch('../static/json/search.json').then(function(response) {
+        return response.json();
+      }).then(function(json) {
+        for (let question of Object.values(json)) {
+          if (Object.values(question).includes(input.type.value)) {
+            para.textContext = question;
+            array.push(question);
+          } if (array.length == 0) {
+            para.textContext = 'Your search generated no results'
+          };
+        };
+        div.appendChild(para);
+      }).catch(function(err) {
+        console.log('Problem(s) processing request' + err)
+      })
+    }
+  }
+
+
+</script-->
+
+{% endblock %}

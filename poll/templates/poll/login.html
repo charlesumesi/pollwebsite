@@ -1,0 +1,41 @@
+{% extends "poll/base.html" %}
+
+{% block title %}PollSite – Login{% endblock %}
+
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" type="text/css" href="..{% static 'css/beta.css' %}">
+<link rel="stylesheet" type="text/css" href="..{% static 'css/delta.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div class="grandlogin-container">
+
+  <div class="pseudologin-leftcontainer"></div>
+
+  <div id="login-container">
+    <section class="login-card">
+    	<h3 class="login-title">LOGIN</h3>
+    	<form id="login-form" method="POST" action="">
+    		{% csrf_token %}
+    		<p class="logform-username"><i class="fa fa-user"></i><input id="log-username" type="text" name="username" placeholder="Username..."></p>
+    		<p class="logform-password"><i class="fa fa-key"></i><input id="log-password" type="password" name="password" placeholder="Password..."></p>
+        <p class="plogform-login"><input id="logform-login" type="submit" value="Login"></p>
+    	</form>
+    </section>
+
+    {% for message in messages %}
+    <p id="messages">{{ message }}</p>
+    {% endfor %}
+
+    <p class="forgot-password"><a href="{% url 'password_reset_form' %}">Forgot password?</a></p>
+    <p class="reg">Don't have an account? <span class="s-up"><a href="{% url 'register' %}">Sign Up</a></span></p>
+  </div>
+
+  <div class="pseudologin-rightcontainer"></div>
+
+</div>
+
+{% endblock %}

@@ -1,1 +1,129 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="author" content="Charles Umesi">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta meta http-equiv="text/css; charset=utf-8">
+    <meta meta http-equiv="application/javascript; charset=utf-8">
+    <title>{% block title %}PollSite{% endblock %}</title>
+    <link rel="stylesheet" type="text/css" href="..{% static 'css/alpha.css' %}">
+    <link rel="stylesheet" href="..{% static 'css/font-awesome-4.7.0/css/font-awesome.css' %}">
+    {% block styles %}{% endblock %}
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="application/javascript" src="https://cdn.plot.ly/plotly-2.9.0.min.js"></script>
+  </head>
 
+  <body>
+    <div id="base-container">
+      <header>
+        <div class="inner-base">
+          <ul class="upper-head">
+            <li class="hamburger"><button class="for-nav">&#9776;</button></li>
+            <li class="a1"><a href="#">About</a></li>
+            <li class="a2"><a href="#">Business</a></li>
+            <li class="logoline"><h1 class="logo">PollSite</h1></li>
+            <li class="a3"><a href="#">International</a></li>
+            {% if user.is_authenticated %}
+            <li class="sign-in"><button class="signed-in">Hi {{ request.user }}</button></li>
+            {% else %}
+            <li class="sign-in"><a href="{% url 'login' %}">Sign in / Sign up</a></li>
+            {% endif %}
+            {% if user.is_authenticated %}
+            <li class="msign-in"><button class="signed-in">Hi {{ request.user }}</button></li>
+            {% else %}
+            <li class="user"><a href="{% url 'login' %}"><button class="for-signin"><i class='fa fa-user'></i></button></a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </header>
+
+      <header>
+        <article>
+          <ul class="signedin-head">
+            <li class="s1"><a href="#">Profile (page to be constructed)</a></li>
+            <li class="s2"><a href="{% url 'logout' %}">Logout</a></li>
+          </ul>
+        </article>
+      </header>
+
+      <header>
+        <nav>
+          <ul class="lower-head">
+            <li class="home"><a href="{% url 'index' %}">Home</a></li>
+            <li class="b1"><a href="#">About</a></li>
+            <li><a href="#">Society</a></li>
+            <li class="b2"><a href="#">Business</a></li>
+            <li><a href="#">Politics</a></li>
+            <li><a href="#">Retail</a></li>
+            <li><a href="#">Health</a></li>
+            <li><a href="#">Technology</a></li>
+            <li class="b3"><a href="#">International</a></li>
+            <li class="expand"><button class="expander">&#x1F50E;&#xFE0E;</button></li><!--For alternatives, visit https://stackoverflow.com/questions/12036038/is-there-unicode-glyph-symbol-to-represent-search-->
+          </ul>
+        </nav>
+       </header>
+
+      <form id="search-form" action = "{% url 'search' %}" method='POST'>
+        {% csrf_token %}
+        <input id="enter" type="search" name="query"/>
+        <button id="go" type="submit">&#x1F50E;&#xFE0E;</button>
+        <button id="reset" type="reset">X</button>
+      </form>
+    </div>
+
+    <div id="core-container">
+        {% block main %}{% endblock %}
+    </div>
+
+    <div id="bottom-container">
+      <div>
+        <ul class="bottom-header">
+          <li><h3 class="footer-logo">PollSite</h3></ii>
+          <li><p class="moto">What you think</p></li>
+        </ul>
+      </div>
+
+      <footer>
+        <div class="principle">
+          <h4>Our principles</h4>
+          <p>Ever since we began ...</p>
+        </div>
+        <div class="vision">
+          <h4>Our vision</h4>
+           <p>We are committed to ...</p>
+        </div>
+        <aside>
+          <h4>More information</h4>
+          <ul>
+            <li><a href="#">Contact us</a></li>
+            <li>Other stuff...</li>
+          </ul>
+        </aside>
+      </footer>
+      <p class="copyright">Copyright &#169; 2022 ComputerPlus. All Rights Reserved.</p>
+    </div>
+
+    <script>
+      $(document).ready(function() {
+        $(".expander").click(function(){
+          $("form").toggle();
+        });
+      })
+    </script>
+
+    <script>
+      $(".hamburger").click(function(){
+        $("nav").toggle();
+      });
+    </script>
+
+    <script>
+      $(".signed-in").click(function(){
+        $("article").toggle();
+      });
+    </script>
+
+  </body>
+</html>
