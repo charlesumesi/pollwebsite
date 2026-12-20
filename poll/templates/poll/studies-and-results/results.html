@@ -1,0 +1,119 @@
+{% extends "poll/base.html" %}
+
+{% block title %}PollSite – Poll Result{% endblock %}
+
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" type="text/css" href="../..{% static 'css/beta.css' %}">
+<link rel="stylesheet" type="text/css" href="../..{% static 'css/delta.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<h3 class="panel-title">Poll Result</h3>
+
+<h1 class="result-question">{{ poll.question }}</h1>
+
+<div id="summary-container">
+  <section class=unique-column>
+    {% with poll.image_for_poll as image %}
+    <img class="full-image" alt="{{ poll.question }}" src="{% static image %}"/>
+    {% endwith %}
+
+    <div id='myDiv'>
+      <!--Plotly graph goes here-->
+    </div>
+
+    <div>
+      <p class="summary"><strong>Brief summary: </strong>{{ poll.summary }}</p>
+    </div>
+  </section>
+</div>
+
+<script>
+
+  // The JavaScript code below is basically the same as the one in index.html; see that file for comments accompanying the code
+
+  json_file = '../../{{ poll.jsonfile }}';
+
+  fetch(json_file).then(function(response) {
+    return response.json();
+  }).then(function(json) {
+
+    let date = [];
+    for (let i of Object.values(json.Date_zip)) {
+      d = new Date(String(i[0])+'/'+String(i[1])+'/'+String(i[2]));
+      date.push(d)
+    };
+
+    if (json_file == '../../static/json/vote-in-general-election.json') {
+
+      var optionOne = {
+        x: date,
+        y: json.Yes,
+        mode: 'lines',
+        name: 'Conservative'
+      };
+
+      var optionTwo = {
+        x: date,
+        y: json.No,
+        mode: 'lines',
+        name: 'Labour'
+      };
+
+      var optionThree = {
+        x: date,
+        y: json.Unsure,
+        mode: 'lines',
+        name: 'Other'
+      };
+
+    } else {
+
+      var optionOne = {
+        x: date,
+        y: json.Yes,
+        mode: 'lines',
+        name: 'Yes'
+      };
+
+      var optionTwo = {
+        x: date,
+        y: json.No,
+        mode: 'lines',
+        name: 'No'
+      };
+
+      var optionThree = {
+        x: date,
+        y: json.Unsure,
+        mode: 'lines',
+        name: 'Not sure'
+      };
+
+    };
+
+    var jsData = [optionOne, optionTwo, optionThree];
+    var layout = {
+      xaxis: {
+        title: 'Date'
+      },
+      yaxis: {
+        title: 'Percentage',
+        tickformat: 'p',
+        range: [0,1]
+      }
+    };
+
+    Plotly.newPlot('myDiv', jsData, layout);
+
+    }).catch(function(err) {
+    console.log('Problem(s) processing this request: ' + err);
+
+  })
+
+</script>
+
+{% endblock %}

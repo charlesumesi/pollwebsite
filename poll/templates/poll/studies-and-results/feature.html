@@ -1,0 +1,32 @@
+{% extends "poll/base.html" %}
+
+{% block title %}PollSite – Feature{% endblock %}
+
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" type="text/css" href="../..{% static 'css/beta.css' %}">
+<link rel="stylesheet" type="text/css" href="../..{% static 'css/delta.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<div id="feaimage-container">
+  <figure>
+    <img class="feaimage" alt="A man with an empty callout (vector drawing)" src="{% static 'images/thought-bubble-c-png.png' %}"/>
+    <figcaption>Courtesy of <a href="https://www.freepik.com/vectors/man-drawing">'brgfx' at www.freepik.com</a></figcaption>
+  </figure>
+</div>
+
+<div id="feature-container">
+
+  <h1 class="feature-headline">Most people think ...</h1>
+
+  <section class="feature-column">
+    <main>
+      <p><i>This page is dedicated to a specific subject (based on a specific poll result or polls sharing a similar theme)</i></p>
+    </main>
+  </section>
+
+</div>
+{% endblock %}

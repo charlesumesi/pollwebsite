@@ -1,0 +1,18 @@
+{% extends "poll/base.html" %}
+
+{% block title %}PollSite – Vote Error{% endblock %}
+
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" type="text/css" href="../..{% static 'css/beta.css' %}">
+<link rel="stylesheet" type="text/css" href="../..{% static 'css/delta.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<h3 class="error-title">Vote error message</h3>
+
+<p class="error">You have already voted on this poll question. Choose another question.</p>
+
+{% endblock %}

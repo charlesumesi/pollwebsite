@@ -1,1 +1,38 @@
+{% extends "poll/base.html" %}
 
+{% block title %}PollSite – Vote{% endblock %}
+
+{% load static %}
+
+{% block styles %}
+<link rel="stylesheet" type="text/css" href="../..{% static 'css/beta.css' %}">
+<link rel="stylesheet" type="text/css" href="../..{% static 'css/delta.css' %}">
+{% endblock %}
+
+{% block main %}
+
+<h3 class="panel-title">Cast Your Vote</h3>
+
+<h2 class="vote-question">{{ poll.question }}</h2>
+
+<form id="vote-form" method="POST">
+{% csrf_token %}
+  <label class="vote-option">
+    <input type="radio" name="poll" value="option1" required>
+    {{ poll.option_one }}
+  </label>
+  <label class="vote-option">
+    <input type="radio" name="poll" value="option2">
+    {{ poll.option_two }}
+  </label>
+  <label class="vote-option">
+    <input type="radio" name="poll" value="option3">
+    {{ poll.option_three }}
+  </label>
+
+  <button id="vote-submit" type="submit" class="btn-submit">
+      Submit
+  </button>
+</form>
+
+{% endblock %}
